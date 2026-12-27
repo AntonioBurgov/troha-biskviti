@@ -5,7 +5,7 @@
 export function steps(sec,{stops=[0,1],ms=1500}={}){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const root=document.documentElement,last=stops.length-1,now=()=>performance.now();
-  let raf=0,dir=0,held=false,quiet=0,input=0,touch=false,idle=0,was=scrollY,wt=0,ws=0,lz=0,ht=0,way0=0,cross=-1;
+  let raf=0,dir=0,held=false,quiet=0,input=-1e9,touch=false,idle=0,was=scrollY,wt=0,ws=0,lz=0,ld=0,ht=0,way0=0,cross=-1;
   const top=()=>sec.getBoundingClientRect().top+scrollY,way=()=>sec.offsetHeight-innerHeight,at=i=>Math.round(top()+way()*stops[i]);
   const busy=()=>document.querySelector('dialog[open],:popover-open')||(window.visualViewport?.scale??1)>1.05;
   // инерцията на тъчпада и пръста се спира, докато върви анимацията
@@ -27,9 +27,9 @@ export function steps(sec,{stops=[0,1],ms=1500}={}){
   addEventListener('wheel',e=>{
     if(e.ctrlKey||e.shiftKey||e.defaultPrevented||Math.abs(e.deltaY)<Math.abs(e.deltaX)||busy())return;
     const t=e.timeStamp,z=Math.abs(e.deltaY)*(e.deltaMode?30:1),d=e.deltaY>0?1:-1;if(!z)return;
-    // нов жест: след пауза или при ясно по-бърз тласък; останалото е затихваща инерция. Мери се скорост, защото
+    // нов жест: след пауза (къса пауза с отслабващо движение е насечена инерция), в обратна посока или при ясно по-бърз тласък; останалото е затихваща инерция. Мери се скорост, защото
     // натовареният браузър слепва няколко малки движения в едно голямо
-    const gap=t-wt,v=z/Math.max(8,Math.min(gap,100)),fresh=gap>150||z>12&&v>ws*1.6+.5&&z>lz*1.6&&now()>quiet-400;wt=input=t;ws=v;const wz=lz;lz=z;const eat=()=>e.cancelable&&e.preventDefault();
+    const gap=t-wt,v=z/Math.max(8,Math.min(gap,100)),fresh=gap>400||gap>150&&z>=lz||d!==ld||z>12&&v>ws*1.6+.5&&z>lz*1.6&&now()>quiet-400;wt=input=t;ws=v;const wz=lz;lz=z;ld=d;const eat=()=>e.cancelable&&e.preventDefault();
     if(raf){eat();if(d!==dir&&fresh){const i=aim(d);if(i>=0)glide(i)}return}
     if(!fresh&&(t<quiet||z<30&&z<=wz))return eat();
     const i=aim(d,Math.max(z*1.5,innerHeight*.18));if(i<0){if(held){held=false;root.style.overflow=root.style.paddingRight='';was=scrollY}return}eat();glide(i)},{passive:false});
@@ -38,9 +38,9 @@ export function steps(sec,{stops=[0,1],ms=1500}={}){
   sec.addEventListener('touchmove',e=>{if(mode==='free')return;const d=sy-e.touches[0].clientY;if(!mode){if(!d)return;mode=raf||aim(d>0?1:-1)>=0&&scrollY>=at(0)-2&&scrollY<=at(last)+2?'step':'free';if(mode==='free')return}
     if(e.cancelable)e.preventDefault();if(mode==='step'&&Math.abs(d)>14){mode='done';if(!raf){const i=aim(d>0?1:-1);if(i>=0)glide(i)}}},{passive:false});
   for(const n of['touchend','touchcancel'])addEventListener(n,()=>{touch=false;input=now();enter()||rest()},{passive:true});
-  addEventListener('keydown',e=>{input=0;if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||busy()||e.target.closest?.('input,select,textarea,[contenteditable]')||e.key===' '&&e.target.closest?.('button,a,summary'))return;
+  addEventListener('keydown',e=>{input=-1e9;if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||busy()||e.target.closest?.('input,select,textarea,[contenteditable]')||e.key===' '&&e.target.closest?.('button,a,summary'))return;
     const d={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];if(!d)return;if(raf)return e.preventDefault();const i=aim(d,e.key.startsWith('A')?60:innerHeight*.9);if(i>=0){e.preventDefault();glide(i)}});
-  addEventListener('click',e=>{input=0;if(raf&&e.target.closest?.('a[href*="#"]'))stop()},true);addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')input=0},true);
+  addEventListener('click',e=>{input=-1e9;if(raf&&e.target.closest?.('a[href*="#"]'))stop()},true);addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')input=-1e9},true);
   // бърз скрол, който прелита през ръба, спира на него; връзките от менюто минават свободно
   addEventListener('scroll',()=>{const y=scrollY,p=was;was=y;if(raf||held)return;if(y!==p)way0=y-p;
     const a=at(0),b=at(last);if(y<a-2||y>b+2)cross=-1;

@@ -9,7 +9,7 @@ for(const [w,h] of [[1440,900],[390,844]]){
   const c=await g.createCDPSession(),pos=()=>g.evaluate(s=>{const e=document.querySelector(s),r=e.getBoundingClientRect();return -r.top/(r.height-innerHeight)},S);
   const set=(k,d=0)=>g.evaluate((s,k,d)=>{const e=document.querySelector(s),r=e.getBoundingClientRect();scrollTo({top:r.top+scrollY+(r.height-innerHeight)*k+d,behavior:'instant'})},S,k,d);
   const rest=async()=>{let a=await pos(),n=0;for(let i=0;i<60;i++){await W(100);const v=await pos();n=Math.abs(v-a)<.0005?n+1:0;a=v;if(n>=3)break}return +a.toFixed(3)};
-  const L=w+': ';let o;await g.evaluate(()=>{window.G=0;let p=0;addEventListener("wheel",e=>{const d=e.timeStamp-p;p=e.timeStamp;if(d<1000&&d>G)G=d},{passive:true})});
+  const L=w+': ';let o;await set(1,w>900?60:40);await W(700);o=await rest();ok(L+'отваряне по-надолу не връща назад',o>1,o);await g.evaluate(()=>{window.G=0;let p=0;addEventListener("wheel",e=>{const d=e.timeStamp-p;p=e.timeStamp;if(d<1000&&d>G)G=d},{passive:true})});
   if(w>900){await g.mouse.move(700,450);const notch=async d=>{await g.mouse.wheel({deltaY:d});return rest()};
     await set(0,-420);await W(400);let a=[];for(let i=0;i<12;i++){const v=await notch(100);if(v>=-.002)a.push(v);if(v>1.001)break}ok(L+'мишка надолу: едно щракване, една спирка',near(a.slice(0,-1),stops)&&a.at(-1)>1,a.join(' '));
     a=[];for(let i=0;i<12;i++){const v=await notch(-100);if(v<=1.002)a.push(v);if(v<-.001)break}ok(L+'мишка нагоре',near(a.slice(0,-1),[...stops].reverse())&&a.at(-1)<0,a.join(' '));
