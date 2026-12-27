@@ -11,7 +11,7 @@ export const fl=id=>FL.find(f=>f.id===id);
 // вкус-6, вкус-12 или mix-a.b.c (по колко от всеки вкус, общо BOX)
 export const parse=id=>{const [k,v,...r]=String(id).split('-');if(r.length||!v)return null;if(k==='mix'){const m=v.split('.').map(Number);return m.length===FL.length&&/^\d+(\.\d+)*$/.test(v)&&m.reduce((a,x)=>a+x,0)===BOX?{mix:m,n:BOX}:null}return fl(k)&&Object.hasOwn(PACK,v)?{f:fl(k),n:+v}:null};
 export const price=id=>PACK[parse(id).n];
-export const eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
+export const eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
 export const title=id=>{const p=parse(id);return p.f?p.f.n:'Микс'};
 export const describe=id=>{const p=parse(id);return p.f?`${p.n} бисквити`:p.mix.map((q,i)=>q?`${q} × ${FL[i].n}`:'').filter(Boolean).join(', ')};
 export const canImg=(f,o='')=>`<img src="${f.img}" alt="" width="1400" height="1400" draggable="false" ${o}>`;
