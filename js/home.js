@@ -1,3 +1,4 @@
+import {steps} from './steps.js';
 import {$,$$,calm} from './shop.js';import './page.js';import {FL,BOX} from './data.js';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),N=FL.length,hero=$('.hero'),fl=$$('.fl'),bt=$('.bite');let cur=0,lock=0;
 document.body.style.setProperty('--hd',FL[0].on);
@@ -30,3 +31,5 @@ cr.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disa
 $('.fill').addEventListener('click',()=>{while(box.length<BOX){const m=FL.map((_,i)=>box.filter(x=>x===i).length);box.push(m.indexOf(Math.min(...m)))}crate()});
 btn.addEventListener('click',()=>{if(btn.dataset.add)cr.classList.add('shut')});$('#cart').addEventListener('close',()=>cr.classList.remove('shut'));
 crate();
+// един скрол, цялата анимация
+steps(br,{ms:2300});
