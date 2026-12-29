@@ -39,3 +39,4 @@ body{font-weight:450}.logo{font:850 28px/1 Geo;letter-spacing:-.04em}.home .hd{c
  .roll article,.own,.ask,.sp,.pd{grid-template-columns:1fr}.roll article:nth-of-type(2) .pic{order:0}.pic img{width:78vw}.roll h3{font-size:16vw}.go .btn{width:100%}.pd{padding-top:84px;align-content:start}.ph>img:first-child{width:80vw}.pd h1{font-size:17vw}.oth>div{grid-template-columns:1fr}.oth a{height:230px}}
 @media(max-height:520px) and (orientation:landscape){.hero{min-height:340px}.hd{padding-top:6px}.says{display:none}.act{bottom:10px}.arr{bottom:10px}}
 @media(prefers-reduced-motion:reduce){.hero,.fl,.word span,.tower span,.pcs img,.say,.pin h2 span,.cover,.crate img{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}.break{height:100svh}}
+.arr{pointer-events:none}.arr button{pointer-events:auto}/* лентата със стрелките лежеше върху бутона за покупка */
