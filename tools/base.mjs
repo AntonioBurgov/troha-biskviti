@@ -3,7 +3,7 @@ import {BRAND as B,FL,PACK,FREE,SHIP,price,eur} from '../js/data.js';
 export const ico=(d,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 export const I={r:'M4 12h16M14 6l6 6-6 6',l:'M20 12H4M10 6l-6 6 6 6',x:'M6 6l12 12M18 6L6 18',p:'M5 12h14M12 5v14'};
 export const shell=({links,color,preload,logo})=>({title,desc,body,js='page',cls=''})=>`<!doctype html>
-<html lang="bg" class="nojs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="bg" class="nojs"><head><meta charset="utf-8"><script src="js/lang.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${title}</title><meta name="description" content="${desc}"><meta name="robots" content="noindex">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${B.url}assets/og.jpg"><meta property="og:locale" content="bg_BG">
 <meta name="theme-color" content="${color}"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">${preload.map(f=>`<link rel="preload" href="assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('')}
